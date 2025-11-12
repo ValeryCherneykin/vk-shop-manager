@@ -1,3 +1,75 @@
-.DS_Store
+# ============================================
+# VK Shop Manager - .gitignore
+# ============================================
+
+# === Environment & Secrets ===
 .env
+.env.local
+.env.*.local
+*.env
+secrets/
+credentials/
+
+# === Build Artifacts ===
+bin/
+build/
+dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+vk-shop-manager
+*.out
+
+# === Test & Coverage ===
+*.test
+coverage.out
+coverage.html
+*.prof
+*.trace
+
+# === Logs ===
+logs/
+*.log
+log/
+
+# === IDE & Editor ===
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.sublime-*
+.history/
+
+# === OS Specific ===
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# === Go Specific ===
+vendor/
+*.sum.backup
+go.work
+go.work.sum
+
+# === Temporary Files ===
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.cache
+
+# === Documentation Build ===
+site/
+_site/
+.jekyll-cache/
+
+# === Other ===
 TODO.md
+.private/
+node_modules/

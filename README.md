@@ -1,23 +1,63 @@
 # 🛍️ VK Shop Manager
 
-[![Go Version](https://img.shields.io/badge/Go-1.23+-00ADD8?style=flat&logo=go)](https://golang.org)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Code Quality](https://img.shields.io/badge/code%20quality-A-brightgreen)](https://github.com/golangci/golangci-lint)
+<div align="center">
 
-**VK Shop Manager** is a production-grade bot system for managing VK marketplace orders with Telegram notifications. Built with clean architecture principles, dependency injection, and comprehensive error handling.
+[![Go Version](https://img.shields.io/badge/Go-1.23+-00ADD8?style=for-the-badge&logo=go)](https://golang.org)
+[![License](https://img.shields.io/badge/license-MIT-blue.svg?style=for-the-badge)](LICENSE)
+[![Code Quality](https://img.shields.io/badge/code%20quality-A+-brightgreen?style=for-the-badge)](https://github.com/golangci/golangci-lint)
+[![Architecture](https://img.shields.io/badge/architecture-clean-orange?style=for-the-badge)](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=for-the-badge)](CONTRIBUTING.md)
+
+**Production-grade VK marketplace automation with real-time Telegram notifications**
+
+*Built with Clean Architecture • Dependency Injection • Graceful Shutdown • Type Safety*
+
+[Features](#-features) • [Quick Start](#-getting-started) • [Architecture](#-architecture) • [Documentation](#-tech-stack)
+
+---
+
+</div>
+
+## 🎯 Overview
+
+**VK Shop Manager** is an enterprise-grade bot system engineered for managing VK marketplace operations with seamless Telegram integration. Architected with SOLID principles, comprehensive error handling, and production-ready patterns.
 
 ## ✨ Features
 
-- 🤖 **Dual Bot System**: VK bot for customer interactions + Telegram bot for admin notifications
-- 🏗️ **Clean Architecture**: Domain-driven design with repository and service layers
-- 🔄 **State Management**: Robust session management with concurrent-safe storage
-- 📨 **Smart Messaging**: Template-based message factory with YAML configuration
-- 🎹 **Dynamic Keyboards**: Factory pattern for flexible keyboard generation
-- 🛡️ **Graceful Shutdown**: Context-based cancellation with configurable timeouts
-- 📊 **Structured Logging**: Production-ready logging with zerolog
-- 🔧 **Fully Configurable**: YAML-based configuration with environment variable support
-- 🐳 **Docker Ready**: Complete containerization with docker-compose support
-- ✅ **Type Safe**: Strict type checking with comprehensive error handling
+### 🏗️ Architecture & Design
+- **Clean Architecture** - Domain-driven design with clear separation of concerns
+- **SOLID Principles** - Single responsibility, dependency inversion, interface segregation
+- **Design Patterns** - Factory, Strategy, Repository, Observer, Dependency Injection
+- **Concurrent-Safe** - Thread-safe session management with RWMutex
+- **Context Propagation** - Proper context handling for cancellation and timeouts
+
+### 🤖 Bot Capabilities
+- **Dual Bot System** - VK bot for customers + Telegram bot for admin notifications
+- **State Machine** - FSM-based conversation flow with 6 distinct states
+- **Smart Messaging** - Template-based message factory with variable substitution
+- **Dynamic Keyboards** - Factory pattern for flexible keyboard generation
+- **Order Management** - Complete order lifecycle from selection to payment
+
+### 🔧 Production Features
+- **Graceful Shutdown** - Signal handling with configurable timeout (default: 10s)
+- **Structured Logging** - Zerolog with JSON/console formats, multiple log levels
+- **Hot Reload Ready** - YAML configuration without recompilation
+- **Error Handling** - Comprehensive error wrapping and logging
+- **Health Checks** - Ready for Kubernetes/Docker health probes
+
+### 🛡️ Security & Quality
+- **Environment Variables** - Secrets managed via .env (never committed)
+- **Input Validation** - Config validation on startup
+- **20+ Linters** - golangci-lint with strict rules (gosec, gocritic, revive)
+- **No Hardcoded Data** - All URLs, tokens, and messages in config files
+- **Type Safety** - Strict Go typing with interface-based design
+
+### 🐳 DevOps & Deployment
+- **Docker Ready** - Multi-stage Dockerfile + docker-compose
+- **Makefile** - 15+ commands for dev workflow (build, test, lint, docker-*)
+- **CI/CD Ready** - Prepared for GitHub Actions, GitLab CI
+- **Monitoring Ready** - Structured logs for ELK/Loki integration
+- **Scalable** - Configurable worker pools and buffer sizes
 
 ## 📋 Table of Contents
 
@@ -36,29 +76,57 @@
 The application follows **Clean Architecture** principles with clear separation of concerns:
 
 ```
-┌─────────────────────────────────────────────────┐
-│                   Handlers                      │
-│          (VK Bot, Telegram Bot)                 │
-├─────────────────────────────────────────────────┤
-│                Service Layer                     │
-│      (Order Service, Notification Service)      │
-├─────────────────────────────────────────────────┤
-│               Repository Layer                   │
-│           (Session Repository)                   │
-├─────────────────────────────────────────────────┤
-│                Domain Layer                      │
-│        (Entities: Order, Session, State)        │
-└─────────────────────────────────────────────────┘
+┌─────────────────────────────────────────────────────────────┐
+│                    Presentation Layer                        │
+│          ┌──────────────┐      ┌──────────────┐            │
+│          │   VK Bot     │      │ Telegram Bot │            │
+│          │  (Handler)   │      │  (Handler)   │            │
+│          └──────┬───────┘      └──────┬───────┘            │
+└─────────────────┼──────────────────────┼───────────────────┘
+                  │                      │
+┌─────────────────┼──────────────────────┼───────────────────┐
+│                 │   Service Layer      │                    │
+│          ┌──────▼───────┐      ┌──────▼───────┐           │
+│          │OrderService  │◄────►│Notification  │           │
+│          │              │      │   Service    │           │
+│          └──────┬───────┘      └──────────────┘           │
+└─────────────────┼──────────────────────────────────────────┘
+                  │
+┌─────────────────┼──────────────────────────────────────────┐
+│                 │  Repository Layer                         │
+│          ┌──────▼───────┐                                   │
+│          │   Session    │  ← Thread-safe with RWMutex     │
+│          │  Repository  │                                   │
+│          └──────┬───────┘                                   │
+└─────────────────┼──────────────────────────────────────────┘
+                  │
+┌─────────────────▼──────────────────────────────────────────┐
+│                    Domain Layer                             │
+│   ┌─────────┐    ┌─────────┐    ┌─────────┐              │
+│   │  Order  │    │ Session │    │  State  │              │
+│   │ Entity  │    │ Entity  │    │  Enum   │              │
+│   └─────────┘    └─────────┘    └─────────┘              │
+└─────────────────────────────────────────────────────────────┘
 ```
 
-### Key Design Principles
+### 🎨 Design Patterns Applied
 
-- **Dependency Injection**: All dependencies injected through constructors
-- **Interface Segregation**: Small, focused interfaces for better testability
-- **Single Responsibility**: Each package has a single, well-defined purpose
-- **Repository Pattern**: Abstracted data access layer
-- **Factory Pattern**: Centralized object creation (keyboards, messages)
-- **Strategy Pattern**: State-based handler selection
+| Pattern | Location | Purpose |
+|---------|----------|---------|
+| **Factory** | `KeyboardFactory`, `MessageFactory` | Centralized creation of keyboards and messages |
+| **Strategy** | `Handler` states | Different handling strategies per conversation state |
+| **Repository** | `SessionRepository` | Abstract data access with interface |
+| **Observer** | `NotificationService` | Notify multiple channels on events |
+| **Dependency Injection** | All constructors | Loose coupling, high testability |
+| **Singleton** | `Logger`, `Config` | Single instance of infrastructure |
+
+### 🔑 Key Architectural Decisions
+
+- **No ORM** - Direct API usage for better performance
+- **In-Memory State** - Fast session management (can swap to Redis)
+- **Context Everywhere** - Proper cancellation and timeout handling
+- **Interface-First** - All dependencies defined as interfaces
+- **Error Wrapping** - Using `fmt.Errorf` with `%w` for error chains
 
 ## 📁 Project Structure
 
