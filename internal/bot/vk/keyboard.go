@@ -3,7 +3,7 @@ package vk
 import (
 	"github.com/SevereCloud/vksdk/v3/object"
 
-	"github.com/ValeryCherneykin/chiefBot.git/internal/config"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/config"
 )
 
 // KeyboardFactory creates VK keyboards (Factory pattern)

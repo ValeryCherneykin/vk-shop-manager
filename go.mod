@@ -1,4 +1,4 @@
-module github.com/ValeryCherneykin/chiefBot.git
+module github.com/ValeryCherneykin/vk-shop-manager
 
 go 1.23.0
 

@@ -6,12 +6,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/ValeryCherneykin/chiefBot.git/internal/bot/telegram"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/bot/vk"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/config"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/logger"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/repository"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/service"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/bot/telegram"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/bot/vk"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/config"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/logger"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/repository"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/service"
 )
 
 // App represents the application

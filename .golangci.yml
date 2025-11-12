@@ -108,5 +108,5 @@ formatters:
       sections:
         - Standard    # Standard Go libraries
         - Default     # All other imports
-        - Prefix(github.com/ValeryCherneykin/chiefBot.git)
+        - Prefix(github.com/ValeryCherneykin/vk-shop-manager)
       no-inline-comments: false

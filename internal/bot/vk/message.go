@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/ValeryCherneykin/chiefBot.git/internal/config"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/domain"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/config"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/domain"
 )
 
 // MessageFactory creates formatted messages (Factory pattern)

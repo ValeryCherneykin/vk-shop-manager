@@ -6,8 +6,8 @@ import (
 	"github.com/SevereCloud/vksdk/v3/api"
 	"github.com/SevereCloud/vksdk/v3/object"
 
-	"github.com/ValeryCherneykin/chiefBot.git/internal/config"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/logger"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/config"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/logger"
 )
 
 // Sender handles sending messages to VK

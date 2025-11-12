@@ -6,10 +6,10 @@ import (
 
 	"github.com/SevereCloud/vksdk/v3/events"
 
-	"github.com/ValeryCherneykin/chiefBot.git/internal/config"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/domain"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/logger"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/service"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/config"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/domain"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/logger"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/service"
 )
 
 // Handler handles VK bot messages and state transitions

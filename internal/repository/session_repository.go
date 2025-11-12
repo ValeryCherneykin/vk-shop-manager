@@ -3,7 +3,7 @@ package repository
 import (
 	"sync"
 
-	"github.com/ValeryCherneykin/chiefBot.git/internal/domain"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/domain"
 )
 
 // SessionRepository defines the interface for session storage

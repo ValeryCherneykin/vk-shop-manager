@@ -7,9 +7,9 @@ import (
 
 	tgbotapi "github.com/go-telegram-bot-api/telegram-bot-api/v5"
 
-	"github.com/ValeryCherneykin/chiefBot.git/internal/config"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/domain"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/logger"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/config"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/domain"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/logger"
 )
 
 // Bot represents the Telegram bot for chief notifications

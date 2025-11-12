@@ -4,10 +4,10 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/ValeryCherneykin/chiefBot.git/internal/config"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/domain"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/logger"
-	"github.com/ValeryCherneykin/chiefBot.git/internal/repository"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/config"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/domain"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/logger"
+	"github.com/ValeryCherneykin/vk-shop-manager/internal/repository"
 )
 
 // OrderService handles order-related business logic
