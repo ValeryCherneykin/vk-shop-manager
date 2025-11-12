@@ -1,0 +1,112 @@
+version: "2"
+
+run:
+  timeout: 5m
+  relative-path-mode: gomod
+  issues-exit-code: 1
+  tests: true
+  modules-download-mode: readonly
+
+output:
+  formats:
+    text:
+      print-linter-name: true
+      print-issued-lines: true
+      colors: true
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  uniq-by-line: true
+  exclude-rules:
+    - path: _test\.go
+      linters:
+        - cyclop
+        - dupl
+        - gosec
+
+linters:
+  default: standard
+  enable:
+    - errcheck        # Check for unchecked errors
+    - staticcheck     # Advanced static analysis
+    - govet           # Reports suspicious constructs
+    - gocritic        # Opinionated Go source code linter
+    - revive          # Fast, configurable, extensible linter
+    - unused          # Check for unused code
+    - gosec           # Security-focused linter
+    - depguard        # Check for disallowed imports
+    - bodyclose       # Check HTTP response body is closed
+    - asciicheck      # Check for non-ASCII identifiers
+    - cyclop          # Cyclomatic complexity check
+    - dupl            # Code duplication check
+    - ineffassign     # Detect ineffectual assignments
+    - unparam         # Find unused function parameters
+    - errorlint       # Find code that will cause problems with Go 1.13+ error wrapping
+    - errname         # Check that error types end with 'Error'
+    - forbidigo       # Forbid specific identifiers
+    - contextcheck    # Check for context.Context propagation
+    - containedctx    # Detect structs containing context.Context
+  disable:
+    - gocyclo         # Replaced by cyclop
+    - lll             # Line length check (too strict for most projects)
+
+  exclusions:
+    generated: strict
+    rules:
+      - path: _test\.go
+        linters:
+          - cyclop
+          - dupl
+          - gosec
+
+  settings:
+    gosec:
+      config:
+        global:
+          audit: true
+          show-ignored: true
+        severity: "medium"
+        confidence: "medium"
+
+    cyclop:
+      max-complexity: 20
+
+    depguard:
+      rules:
+        main:
+          deny:
+            - pkg: io/ioutil
+              desc: "Using deprecated io/ioutil package is prohibited (replace calls with equivalents from os/io packages)"
+
+    revive:
+      severity: warning
+
+    forbidigo:
+      exclude-godoc-examples: true
+      analyze-types: true
+      forbid:
+        - pattern: '^fmt\.Print.*$'
+          msg: "Direct use of fmt.Print* for logging is prohibited (use structured logger instead)"
+        - pattern: '^time\.Sleep$'
+          msg: "Using time.Sleep in production code is prohibited (use timers/context)"
+        - pattern: '^http\.DefaultClient$'
+          msg: "Don't use http.DefaultClient (no timeouts); create *http.Client with timeouts"
+        - pattern: '^log\.Print.*$'
+          msg: "Using standard log package is prohibited (use structured logger like zerolog)"
+        - pattern: '^log\.Fatal.*$'
+          msg: "Using log.Fatal is prohibited (use proper error handling and graceful shutdown)"
+
+formatters:
+  enable:
+    - gofumpt  # Stricter gofmt
+    - gci      # Import order formatter
+  settings:
+    gofumpt:
+      extra-rules: true
+    gci:
+      sections:
+        - Standard    # Standard Go libraries
+        - Default     # All other imports
+        - Prefix(github.com/ValeryCherneykin/chiefBot.git)
+      no-inline-comments: false

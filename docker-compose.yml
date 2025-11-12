@@ -1,0 +1,7 @@
+chiefbot:
+  image: chiefbot
+  env_file:
+    - .env
+  environment:
+    - IN_DOCKER=true
+

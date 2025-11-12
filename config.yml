@@ -1,0 +1,125 @@
+# ============================================
+# VK Shop Manager Configuration
+# ============================================
+
+app:
+  name: "vk-shop-manager"
+  version: "2.0.0"
+  environment: "production" # development, staging, production
+
+# === Logging ===
+logging:
+  level: "info"              # debug, info, warn, error
+  format: "json"             # json, console
+  output: "stdout"           # stdout, file
+  file_path: "logs/app.log"
+
+# === Shop Configuration ===
+shop:
+  name: "Your Shop Name"
+  market_url: "https://vk.com/market-YOUR_GROUP_ID?screen=group"
+  rules_url: "https://vk.com/@your-group-slug-rules-page"
+  prepayment_amount: 1000
+  prepayment_currency: "₽"
+  qr_code_attachment: "photo-YOUR_GROUP_ID_YOUR_PHOTO_ID"
+
+# === VK Bot Messages ===
+messages:
+  vk:
+    # === Greetings ===
+    greeting:
+      text: "Привет! Добро пожаловать в наш магазин {{.ShopName}}! Что вас заинтересовало?"
+      triggers:
+        - "привет"
+        - "здравствуйте"
+        - "начать"
+
+    # === Unknown Command ===
+    unknown:
+      text: "Я вас не понял 😕. Чтобы начать, напишите 'Привет'."
+
+    # === Main Menu ===
+    menu:
+      order_from_shop:
+        button: "🛍 Заказать модель из магазина"
+        response: "Хорошо. Вам нужно выбрать товар в нашем магазине и нажать на кнопку 'Написать'."
+
+      order_custom:
+        button: "✅ Заказать свою модель"
+        response: "Эта функция пока в разработке. Скоро сообщим о запуске!"
+
+    # === Item Selection ===
+    item:
+      selected_template: "🛒 Товар: {{.Title}}\n💰 Цена: {{.Price}}"
+      good_choice: "Хороший выбор."
+      interested_text: "здравствуйте! меня заинтересовал этот товар."
+
+    # === Agreement ===
+    agreement:
+      button: "Согласен"
+      rules_text: "Пожалуйста, ознакомьтесь с правилами магазина:\n\n👉 {{.RulesURL}}\n\nПосле этого, нажмите '{{.AgreementButton}}'."
+
+    # === Prepayment ===
+    prepayment:
+      instructions: "Хорошо, перед тем как мы начнем делать вам фигуру, вы должны сделать предоплату в {{.Amount}} {{.Currency}}.\n\nЕсть шанс, что вы можете отказаться, а мы потеряем деньги и материалы.\n\nЕсли вас это не останавливает, вот QR-код для оплаты:\n\nПосле оплаты нажмите '{{.PaymentButton}}'."
+      qr_caption: "Сканируйте QR-код для оплаты {{.Amount}}{{.Currency}}"
+      confirmation_prompt: "После оплаты нажмите '{{.PaymentButton}}', чтобы подтвердить."
+      button_paid: "Оплатил"
+
+    # === Payment Confirmation ===
+    payment:
+      thank_you: "Спасибо за оплату! Мы скоро начнем работу над вашей фигурой и свяжемся для уточнения деталей.\n\nНаши мастера уже приступают к подготовке вашего заказа! Ожидайте дальнейшие инструкции."
+      confirmation: "Отлично! Мы получили подтверждение оплаты. Скоро свяжемся с вами для уточнения деталей заказа!"
+
+    # === Logging Messages ===
+    logs:
+      received_message: "Received message: {{.Text}}"
+      user_selected_item: "User selected item: {{.Title}} — {{.Price}}"
+      send_error: "Error sending message: {{.Error}}"
+      send_greeting_error: "Error sending greeting: {{.Error}}"
+      send_instructions_error: "Error sending order instructions: {{.Error}}"
+      send_custom_model_error: "Error sending custom model message: {{.Error}}"
+      send_prepayment_error: "Error sending prepayment instructions: {{.Error}}"
+      send_qr_error: "Error sending QR code: {{.Error}}"
+      send_payment_button_error: "Error sending payment confirmation button: {{.Error}}"
+      send_thank_you_error: "Error sending thank you message: {{.Error}}"
+      send_confirmation_error: "Error sending order confirmation: {{.Error}}"
+      bot_started: "VK Bot started. Waiting for events..."
+      unauthorized_user: "Unauthorized user: {{.UserID}}"
+
+  # === Telegram Bot Messages ===
+  telegram:
+    greeting:
+      text: "Здравствуйте шеф! Выберите что хотите сделать:"
+
+    menu:
+      vk_button: "📱 VK"
+      twitch_button: "🎮 Twitch"
+
+    logs:
+      unauthorized_user: "Unauthorized user: {{.UserID}}"
+      error_sending_menu: "Error sending menu: {{.Error}}"
+      error_confirming_callback: "Error confirming callback: {{.Error}}"
+      bot_started: "Telegram Bot started successfully"
+
+# === Bot States (Internal) ===
+states:
+  waiting_for_greet: "waiting_for_greet"
+  greeted: "greeted"
+  waiting_for_item_selection: "waiting_for_item_selection"
+  waiting_for_agreement: "waiting_for_agreement"
+  waiting_for_prepayment: "waiting_for_prepayment"
+  waiting_for_payment_confirmation: "waiting_for_payment_confirmation"
+
+# === Graceful Shutdown ===
+shutdown:
+  timeout_seconds: 10
+  signals:
+    - "SIGINT"
+    - "SIGTERM"
+
+# === Performance ===
+performance:
+  worker_pool_size: 10
+  message_buffer_size: 100
+  max_concurrent_handlers: 50
